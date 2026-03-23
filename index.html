@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>💗 내가해냄</title>
+
+  <style>
+    body{
+      margin:0;
+      padding:0;
+      background:#000;
+      display:flex;
+      justify-content:center;
+      align-items:flex-start;
+      min-height:100vh;
+    }
+
+    .wrap{
+      position:relative;
+      width:100%;
+      max-width:500px;
+      line-height:0;
+    }
+
+    .cover{
+      width:100%;
+      display:block;
+    }
+
+    /* 💗 버튼 (위치 완벽 보정) */
+    .btn{
+      position:absolute;
+      top:74.2%;
+      left:32%;
+      transform:translate(-50%,-50%);
+      width:26px;
+      height:26px;
+      border-radius:50%;
+      background:linear-gradient(135deg,#ff9ecb,#ff6fa5);
+      color:#fff;
+      font-size:13px;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      cursor:pointer;
+      box-shadow:0 3px 12px rgba(255,105,180,.6);
+      user-select:none;
+      transition:transform .12s ease;
+      z-index:10;
+    }
+
+    .btn:active{
+      transform:translate(-50%,-50%) scale(.9);
+    }
+
+    /* 🎧 숨김 플레이어 */
+    #sc-widget{
+      position:absolute;
+      left:-9999px;
+      top:-9999px;
+      width:300px;
+      height:80px;
+      opacity:0;
+      border:0;
+      pointer-events:none;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="wrap">
+
+    <!-- 🎀 이미지 (깃허브에 올린 파일!) -->
+    <img class="cover" src="cover.png">
+
+    <!-- 💗 버튼 -->
+    <div id="musicBtn" class="btn">▶</div>
+
+  </div>
+
+  <!-- 🎧 사운드클라우드 -->
+  <iframe
+    id="sc-widget"
+    allow="autoplay"
+    src="https://w.soundcloud.com/player/?url=https%3A//soundcloud.com/minchea/oqttjj6jo1g7&auto_play=false&hide_related=true&show_comments=false&show_user=false&show_reposts=false&visual=false">
+  </iframe>
+
+  <!-- 🎵 API -->
+  <script src="https://w.soundcloud.com/player/api.js"></script>
+
+  <script>
+    const btn = document.getElementById("musicBtn");
+    const widget = SC.Widget(document.getElementById("sc-widget"));
+
+    let playing = false;
+    let ready = false;
+
+    widget.bind(SC.Widget.Events.READY, function(){
+      ready = true;
+    });
+
+    btn.addEventListener("click", function(){
+      if(!ready) return;
+
+      if(playing){
+        widget.pause();
+      } else {
+        widget.play();
+      }
+    });
+
+    widget.bind(SC.Widget.Events.PLAY, function(){
+      playing = true;
+      btn.textContent = "❚❚";
+    });
+
+    widget.bind(SC.Widget.Events.PAUSE, function(){
+      playing = false;
+      btn.textContent = "▶";
+    });
+
+    widget.bind(SC.Widget.Events.FINISH, function(){
+      playing = false;
+      btn.textContent = "▶";
+    });
+  </script>
+
+</body>
+</html>
